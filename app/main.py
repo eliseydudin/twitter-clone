@@ -1,8 +1,30 @@
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from fastapi.responses import JSONResponse
 
 from app.models import PingStatus
+from app.database import setup_tables
+from app.exceptions import ErrorProxy
+from app.routers import users_router
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(_app):
+    setup_tables()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(users_router)
+
+
+@app.exception_handler(ErrorProxy)
+async def handle_conflict(_req, proxy: ErrorProxy):
+    return JSONResponse(
+        proxy.error.model_dump(mode="json"),
+        status_code=proxy.error.status_code,
+    )
 
 
 @app.get("/ping")
