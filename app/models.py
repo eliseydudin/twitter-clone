@@ -59,6 +59,7 @@ class UserTable(UserBase, table=True):
         unique=True,
     )
     password: str
+    enabled: bool = True
 
 
 class CreateUserRequest(UserBase):

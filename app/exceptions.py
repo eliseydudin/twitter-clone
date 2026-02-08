@@ -32,6 +32,17 @@ class NotFound(ErrorBase):
         return Conflict(message="not found", extra={"what": what, "value": value})
 
 
+class Gone(ErrorBase):
+    status_code: int = 410
+
+    @staticmethod
+    def new(what: str, value: Any):
+        return Gone(
+            message="content has been deleted from the server",
+            extra={"what": what, "value": value},
+        )
+
+
 class ErrorProxy(Exception):
     def __init__(self, error: ErrorBase) -> None:
         super().__init__()
