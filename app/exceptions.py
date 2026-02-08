@@ -16,6 +16,7 @@ class ErrorBase(Base):
 
 class Conflict(ErrorBase):
     status_code: int = 409
+    message: str = "data conflict"
 
     @staticmethod
     def new(field: str, value: Any):
@@ -26,6 +27,7 @@ class Conflict(ErrorBase):
 
 class NotFound(ErrorBase):
     status_code: int = 404
+    message: str = "resource not found"
 
     @staticmethod
     def new(what: str, value: Any):
@@ -34,6 +36,7 @@ class NotFound(ErrorBase):
 
 class Gone(ErrorBase):
     status_code: int = 410
+    message: str = "resource has been deleted"
 
     @staticmethod
     def new(what: str, value: Any):
@@ -41,6 +44,11 @@ class Gone(ErrorBase):
             message="content has been deleted from the server",
             extra={"what": what, "value": value},
         )
+
+
+class Unauthorized(ErrorBase):
+    status_code: int = 401
+    message: str = "unauthorized"
 
 
 class ErrorProxy(Exception):

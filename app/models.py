@@ -1,9 +1,13 @@
 import uuid
+from datetime import timedelta
+from enum import IntEnum
 from typing import Optional
 
 import pydantic as pd
 import sqlmodel as sql
 from pydantic.alias_generators import to_camel
+
+from app.utils import IntDatetime, utc_now
 
 
 class Base(pd.BaseModel):
@@ -23,6 +27,11 @@ class BaseTable(sql.SQLModel):
 
 class PingStatus(Base):
     status: str = "ok"
+
+
+class AccessLevel(IntEnum):
+    USER = 128
+    ADMIN = 255
 
 
 class UserBase(BaseTable):
@@ -60,6 +69,7 @@ class UserTable(UserBase, table=True):
     )
     password: str
     enabled: bool = True
+    access: AccessLevel = AccessLevel.USER
 
 
 class CreateUserRequest(UserBase):
@@ -70,5 +80,18 @@ class CreateUserRequest(UserBase):
     )
 
 
+class Token(Base):
+    sub: uuid.UUID
+    access: AccessLevel
+    iat: IntDatetime = utc_now()
+    exp: IntDatetime = utc_now() + timedelta(minutes=30)
+
+
+class OAuth2Token(pd.BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
 class User(UserBase):
     id: uuid.UUID
+    access: AccessLevel

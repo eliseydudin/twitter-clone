@@ -1,9 +1,9 @@
 import json
 from datetime import UTC, datetime
-from typing import Any
+from typing import Annotated, Any
 
 from pwdlib import PasswordHash
-from pydantic import BaseModel, PostgresDsn
+from pydantic import BaseModel, PlainSerializer, PostgresDsn
 from pydantic_settings import BaseSettings
 
 
@@ -35,8 +35,16 @@ def utc_now() -> datetime:
     return datetime.now(UTC)
 
 
+def serialize_datetime_as_int(dt: datetime) -> int:
+    return int(dt.timestamp())
+
+
+IntDatetime = Annotated[datetime, PlainSerializer(serialize_datetime_as_int)]
+
+
 class AppSettings(BaseSettings):
     psql_url: PostgresDsn
+    secret_key: str
 
 
 settings = AppSettings()  # type: ignore
