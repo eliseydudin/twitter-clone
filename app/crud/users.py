@@ -4,7 +4,6 @@ from typing import Annotated, Any
 import jwt
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from pydantic.main import BaseModel
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import select
 
