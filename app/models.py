@@ -1,11 +1,9 @@
 import uuid
-from typing import Annotated, Optional
+from typing import Optional
 
 import pydantic as pd
 import sqlmodel as sql
 from pydantic.alias_generators import to_camel
-
-from app.utils import Hasher
 
 
 class Base(pd.BaseModel):
@@ -17,11 +15,10 @@ class Base(pd.BaseModel):
 
 
 class BaseTable(sql.SQLModel):
-    model_config = sql.main.SQLModelConfig(
-        alias_generator=to_camel,
-        populate_by_name=True,
-        from_attributes=True,
-    )
+    class Config:
+        alias_generator = to_camel
+        populate_by_name = True
+        from_attributes = True
 
 
 class PingStatus(Base):
@@ -61,7 +58,7 @@ class UserTable(UserBase, table=True):
         primary_key=True,
         unique=True,
     )
-    password: Annotated[str, pd.PlainSerializer(Hasher.hash)]
+    password: str
 
 
 class CreateUserRequest(UserBase):

@@ -4,11 +4,13 @@ from sqlmodel import select
 from app.database import Session
 from app.exceptions import Conflict, ErrorProxy, NotFound
 from app.models import CreateUserRequest, User, UserTable
+from app.utils import Hasher
 
 
 def create(session: Session, request: CreateUserRequest) -> User:
     try:
         db_user = UserTable.model_validate(request)
+        db_user.password = Hasher.hash(db_user.password)
 
         session.add(db_user)
         session.commit()

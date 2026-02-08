@@ -17,6 +17,6 @@ async def register(request: CreateUserRequest, session: Session) -> User:
     return crud.create(session, request)
 
 
-@users_router.get("/@{username}")
+@users_router.get("/{username}")
 async def get_by_username(username: str, session: Session) -> User:
     return crud.get_by_username(username, session)
