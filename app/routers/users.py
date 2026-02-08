@@ -7,7 +7,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 import app.crud.users as crud
 from app.database import Session
 from app.exceptions import Conflict
-from app.models import CreateUserRequest, OAuth2Token, User
+from app.models import CreateUserRequest, OAuth2Token, Status, User
 
 users_router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -38,3 +38,8 @@ async def login(
 @users_router.get("/me", responses=crud.responses)
 async def me(current_user: crud.CurrentUser) -> User:
     return User.model_validate(current_user)
+
+
+@users_router.delete("/", responses=crud.responses)
+async def deactivate(user: crud.CurrentUser, session: Session) -> Status:
+    return crud.deactivate(user, session)

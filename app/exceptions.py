@@ -41,7 +41,7 @@ class Gone(ErrorBase):
     @staticmethod
     def new(what: str, value: Any):
         return Gone(
-            message="content has been deleted from the server",
+            message=f"{what} has been deleted from the server",
             extra={"what": what, "value": value},
         )
 

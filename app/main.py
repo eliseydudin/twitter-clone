@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi.responses import JSONResponse, RedirectResponse
 
-from app.models import PingStatus, User
+from app.models import Status, User
 from app.database import setup_tables
 from app.exceptions import ErrorProxy
 from app.routers import users_router
@@ -28,8 +28,8 @@ async def handle_conflict(_req, proxy: ErrorProxy):
 
 
 @app.get("/ping")
-async def ping() -> PingStatus:
-    return PingStatus()
+async def ping() -> Status:
+    return Status()
 
 
 @app.get("/@{username}", response_model=User)

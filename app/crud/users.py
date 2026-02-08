@@ -9,7 +9,7 @@ from sqlmodel import select
 
 from app.database import Session
 from app.exceptions import Conflict, ErrorProxy, Gone, NotFound, Unauthorized
-from app.models import CreateUserRequest, Token, User, UserTable
+from app.models import CreateUserRequest, Status, Token, User, UserTable
 from app.utils import Hasher, settings
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/users/login")
@@ -90,6 +90,15 @@ async def get_current_user(
 
 
 CurrentUser = Annotated[UserTable, Depends(get_current_user)]
+
+
+def deactivate(user: CurrentUser, session: Session) -> Status:
+    user.enabled = False
+    session.add(user)
+    session.commit()
+
+    return Status()
+
 
 responses: dict[int | str, dict[str, Any]] = {
     410: {"model": Gone},

@@ -25,7 +25,7 @@ class BaseTable(sql.SQLModel):
         from_attributes = True
 
 
-class PingStatus(Base):
+class Status(Base):
     status: str = "ok"
 
 
